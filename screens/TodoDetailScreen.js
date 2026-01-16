@@ -1,0 +1,27 @@
+import { View, Text, Button } from "react-native";
+import { useDispatch }  from "react-redux";
+import { removeTodo }  from "../store/store";
+
+export default function TodoDetailsScreen({ route,navigation}) {
+const { id, title } = route.params;
+const dispatch=useDispatch();
+
+const handleDelete=()=>{
+    dispatch(removeTodo(id));
+    navigation.goBack();
+};
+
+
+return(
+    <View style={{flex:1,padding:20}}>
+        <Text style={{fontSize:24}}>{title}</Text>
+
+        <Button
+        title="Supprimer cette tache"
+        color ="red"
+        onPress={handleDelete}
+        />
+    </View>
+);
+}
+
